@@ -972,7 +972,7 @@ function header(active) {
         ${navLink('observatory', 'Observatory', '#/observatory', active)}
       </nav>
       <div class="header-actions">
-        <a class="header-resume-button" href="./assets/DISHTI%20PATEL_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open résumé PDF in a new tab">Resume <span aria-hidden="true">↗</span></a>
+        <a class="header-resume-button" href="./assets/DISHTI%20PATEL%20-%20CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open résumé PDF in a new tab">Resume <span aria-hidden="true">↗</span></a>
         <a class="text-link resume-shortcut" href="${active === 'archive' ? '#contact' : '#/contact'}">Contact</a>
         <button class="icon-button theme-button" type="button" aria-label="${theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}" title="Toggle theme">${theme === 'dark' ? icons.sun : icons.moon}</button>
         <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="mode-nav" aria-label="Open navigation">${icons.menu}</button>
@@ -1217,7 +1217,7 @@ function archive() {
             <p class="interest-line">PYTHON · JAVA · REACT · JAVASCRIPT · AWS · LINUX · SQL</p>
             <div class="actions">
               <a class="button" href="#projects">Explore projects <span aria-hidden="true">→</span></a>
-              <a class="button secondary" href="./assets/DISHTI%20PATEL_CV.pdf" download="Dishti-Patel-CV.pdf">Download résumé</a>
+              <a class="button secondary" href="./assets/DISHTI%20PATEL%20-%20CV.pdf" download="Dishti-Patel-CV.pdf">Download résumé</a>
               <a class="button secondary" href="#contact">Get in touch</a>
               <a class="text-link" href="#/observatory">Read my notes ↗</a>
             </div>
@@ -1264,8 +1264,8 @@ function archive() {
             <p>BUILDING THE FUNDAMENTALS, ONE SEMESTER AT A TIME.</p>
           </div>
           <div class="academic-snapshot-actions" aria-label="Résumé">
-            <a href="./assets/DISHTI%20PATEL_CV.pdf" target="_blank" rel="noopener noreferrer">View résumé ↗</a>
-            <a href="./assets/DISHTI%20PATEL_CV.pdf" download="Dishti-Patel-CV.pdf">Download PDF ↓</a>
+            <a href="./assets/DISHTI%20PATEL%20-%20CV.pdf" target="_blank" rel="noopener noreferrer">View résumé ↗</a>
+            <a href="./assets/DISHTI%20PATEL%20-%20CV.pdf" download="Dishti-Patel-CV.pdf">Download PDF ↓</a>
           </div>
         </section>
 

@@ -39,7 +39,7 @@ The Observatory loads GSAP 3.15 and its Observer plugin from jsDelivr. If the CD
 - Confirm each personal project contribution before adding it to a case study.
 - Verify event names, years, results and evidence before describing an award or placement.
 - Add verified project source/demo URLs and evidence screenshots where available.
-- The résumé is available in `assets/DISHTI PATEL_CV.pdf`; public contact links are in the homepage contact panel.
+- The résumé is available in `assets/DISHTI PATEL - CV.pdf`; public contact links are in the homepage contact panel.
 - Configure and verify the Formspree endpoint using the steps above before using the contact form.
 - Publish only reviewed Observatory articles with accurate dates and reading times.
 - Add the supplied Observatory image assets before replacing the clearly marked image placeholders.
