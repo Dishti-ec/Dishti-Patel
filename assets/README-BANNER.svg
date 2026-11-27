@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320">
+  <rect width="1280" height="320" fill="#f4f1e8"/>
+  <rect x="0" y="0" width="1280" height="12" fill="#173d73"/>
+  <g fill="none" stroke="#c9c3b4" stroke-width="1">
+    <path d="M80 0V320M240 0V320M400 0V320M560 0V320M720 0V320M880 0V320M1040 0V320M1200 0V320"/>
+  </g>
+  <circle cx="1138" cy="74" r="28" fill="#173d73"/>
+  <circle cx="1138" cy="74" r="16" fill="none" stroke="#f4f1e8" stroke-width="2"/>
+  <path d="M1138 46v56M1110 74h56" stroke="#f4f1e8" stroke-width="2"/>
+  <text x="80" y="126" fill="#173d73" font-family="Georgia, 'Times New Roman', serif" font-size="82" font-weight="700">DISHTI PATEL</text>
+  <text x="84" y="184" fill="#173d73" font-family="ui-monospace, monospace" font-size="22" letter-spacing="5">ONE IDENTITY. THREE WORLDS.</text>
+  <text x="84" y="232" fill="#9a4f3c" font-family="ui-monospace, monospace" font-size="17" letter-spacing="3">ENGINEERING / EXPERIMENTATION / EXPRESSION</text>
+  <rect x="80" y="270" width="1120" height="1" fill="#173d73"/>
+  <text x="80" y="297" fill="#6f6a5d" font-family="ui-monospace, monospace" font-size="12" letter-spacing="2">PORTFOLIO / GSFC UNIVERSITY / VADODARA</text>
+  <text x="1200" y="297" fill="#6f6a5d" font-family="ui-monospace, monospace" font-size="12" text-anchor="end">2026</text>
+</svg>

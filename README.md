@@ -1,45 +1,144 @@
-# Dishti Patel — one identity, three worlds
+<div align="center">
+  <img src="./assets/README-BANNER.svg" alt="Dishti Patel — One Identity, Three Worlds" width="100%">
+</div>
 
-A dependency-free portfolio built with HTML, CSS and JavaScript. Open `index.html` directly in a browser or serve this folder with any static web server.
+<p align="center">
+  <a href="https://dishti-patel.vercel.app/">Live portfolio</a> ·
+  <a href="https://github.com/Dishti-ec">GitHub</a> ·
+  <a href="https://www.linkedin.com/in/dishti-patel">LinkedIn</a> ·
+  <a href="mailto:dishti.271@gmail.com">Email</a> ·
+  <a href="./assets/DISHTI%20PATEL%20-%20CV.pdf">Résumé</a>
+</p>
 
-## The three modes
+<p align="center">
+  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white">
+  <img alt="CSS3" src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white">
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=1A1A1A">
+  <img alt="GSAP" src="https://img.shields.io/badge/GSAP-88CE02?style=flat-square&logo=greensock&logoColor=1A1A1A">
+  <img alt="Formspree" src="https://img.shields.io/badge/Formspree-EF5A36?style=flat-square">
+  <img alt="Git" src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white">
+</p>
 
-- **Archive** (`#/`) — the professional landing page, exploration index, interactive project desktop, roles, event records and contact section.
-- **Workshop** (`#/workshop`) — a spacious nine-project directory with custom folder identities, search/domain filters and grid/list views. Opening a project creates a temporary multi-project workspace with a project explorer and concise case-study sections. Sections without source-backed content are omitted rather than shown as empty documentation templates.
-- **Observatory** (`#/observatory`) — a full-screen vertical thought archive with 11 story sections, category filters, wheel/touch navigation, keyboard controls and a timed, pause-to-advance slideshow.
+## Archive Index
 
-The Workshop remains part of this dependency-free portfolio rather than a separate React application. Its registry, project themes, case-study content and route behavior live in `app.js`; visual tokens, responsive layouts and mode-specific styling live in `styles.css`. The Archive theme preference is saved in local storage.
+- [About](#about)
+- [Interface Preview](#interface-preview)
+- [The Three Worlds](#the-three-worlds)
+- [Selected Projects](#selected-projects)
+- [Technology Stack](#technology-stack)
+- [Architecture](#architecture)
+- [Local Development](#local-development)
+- [Content Governance](#content-governance)
+- [Publishing Checklist](#publishing-checklist)
+- [Connect](#connect)
 
-The Workshop registry order is NexTerra, CloudForge, Carbon Credits Ecosystem, PRAVAHA, Urvara and Triology as featured projects, followed by Kanadshield, Cognivault and TETRA 038 / FasalRaksha in the archive. The directory is the landing page; its explorer starts empty. Projects opened from the directory are held only in in-memory session state, retained while navigating within the Workshop and cleared on exit, reload or browser back-forward cache restoration. Registry metadata and project notes are kept in separate `projectRegistry` and `projectDocuments` data structures. Project pages use a compact case-study/reference-sheet structure (introduction, demonstration, features, problem/context, contribution, technologies/concepts, architecture, implementation, results/limitations, and links) and omit sections with no supplied evidence. Source-backed summaries are distinguished from user-described concepts; simulations, mock data, unconnected integrations and unverified outcomes are not presented as production services or measured results.
+## About
 
-The homepage project desktop shows four featured projects at once in an asymmetrical two-row grid. Its toolbar arrows advance or reverse one project at a time; the folders animate between positions, and the next featured folder enters from below. When the section is visible, the page is active, and the user is not interacting with it, the carousel advances automatically every 10 seconds. Autoplay is disabled for reduced-motion preferences and pauses while the section is off-screen, the page is hidden, or the user hovers or focuses within it. Triology is included in the featured sequence and the homepage Workshop preview. The full nine-project registry remains available in the Workshop. Supplied local HTML animations are embedded as lazy-loaded previews in matching project cards and case studies; the reference ZIPs do not include standalone video files. Public demo links are included where supplied; local previews and product concepts are labeled separately from live services.
+This repository contains Dishti Patel's personal portfolio: an editorial, dependency-light website that combines a professional archive, an engineering project workshop and a personal observatory.
 
-## Field Notes
+The implementation uses static HTML, CSS and vanilla JavaScript. GSAP 3.15 and its Observer plugin are loaded from jsDelivr only for Observatory motion and navigation. The rest of the interface does not require a framework or build step.
 
-The Archive's **Field Notes** section is driven by the `fieldNotes` array in `app.js`. Only public records marked `verified` with a confirmed `result` and at least one evidence item (gallery photo, document or external link) are rendered on the homepage or archive. Draft and needs-verification records remain private to the data source. Add only confirmed organizer, year, result, role, team and evidence; never infer or fabricate missing details.
+## Interface Preview
 
-To add a competition, add a record to `fieldNotes` with a unique id, event name, category, summary and appropriate status. Populate the `sections`, `timeline`, and resource arrays only with confirmed information. Add photographs under `assets/field-notes/<record-id>/gallery/` and PPT/PDF files under `assets/field-notes/<record-id>/documents/`, then add their actual relative paths to that record. The page only renders usable resource links and images; do not add paths for files that do not exist.
+Genuine captures from the local implementation:
 
-## Contact form delivery
+| 01 / Archive | 02 / Workshop | 03 / Observatory |
+|---|---|---|
+| <img src="./assets/preview-archive.png" alt="Portfolio Archive preview" width="390"> | <img src="./assets/preview-workshop.png" alt="Project Workshop preview" width="390"> | <img src="./assets/preview-observatory.png" alt="Observatory preview" width="390"> |
 
-The static site uses Formspree for message delivery. The endpoint `https://formspree.io/f/mkjrwjpv` is configured in `app.js`; the Formspree account must have `dishti.271@gmail.com` set as its recipient and that address must be verified:
+## The Three Worlds
 
-1. In [Formspree](https://formspree.io/), confirm this endpoint belongs to your form and set its recipient to `dishti.271@gmail.com`.
-2. Verify the recipient address and any first-submission confirmation requested by Formspree.
-3. Deploy the site over HTTPS, submit a test message, and confirm it arrives in the recipient inbox (including spam).
+| World | Route | Purpose |
+|---|---|---|
+| **Archive** | `#/` | Professional profile, academic snapshot, roles, project desktop, field notes and contact |
+| **Workshop** | `#/workshop` | Nine-project directory with domain filters, search, grid/list layouts and case-study workspaces |
+| **Observatory** | `#/observatory` | Full-screen thought archive with category filters and wheel, touch and keyboard navigation |
 
-The endpoint ID is public and belongs in the static client; do not put a private API key in `app.js`. If the endpoint or recipient is not active, the form reports delivery errors and visitors can use the direct email link instead.
+The Archive and Workshop share an editorial ivory-and-navy visual language, while the Observatory adds a darker, atmospheric reading experience. Archive theme preference is persisted in local storage.
 
-The Archive navigation has a hanging badge made from `assets/dangling.png`. Its checkerboard background is removed in `assets/dangling-transparent.png`, and cursor movement adds a subtle sway and wave distortion.
+## Selected Projects
 
-The Observatory loads GSAP 3.15 and its Observer plugin from jsDelivr. If the CDN is unavailable, it logs a warning and retains wheel/touch navigation with CSS transitions. Respect for reduced-motion preferences disables automatic slide advancement.
+| Project | Domain | Status |
+|---|---|---|
+| [NexTerra](https://next-erra.vercel.app/) | Urban heat planning | Interactive browser demo with illustrative data |
+| [CloudForge](https://cloud-forge-umber.vercel.app/) | Cloud learning | Gamified prototype; live AWS and AI integrations are not supplied |
+| [Carbon Credits Ecosystem](https://carbon-credits-ecosystem.vercel.app/) | Climate finance | Prototype with seeded and simulated records |
+| [PRAVAHA](https://pravaha-kc.vercel.app/) | E-waste traceability | Public demo; network and integration claims remain unverified |
+| [Triology](https://dishti-ec.github.io/triology-blog/) | Collaborative publishing | Static shared scrapbook |
+| [TETRA 038 / FasalRaksha](https://tetra038.vercel.app/) | AgriTech / computer vision | Public concept demo; model and hardware implementation are not source-verified |
 
-## Content to verify before publishing
+The full Workshop registry also includes Urvara, Kanadshield and Cognivault. Project pages distinguish implemented behavior, supplied prototypes and proposed concepts rather than presenting simulations or target metrics as verified outcomes.
 
-- Confirm each personal project contribution before adding it to a case study.
-- Verify event names, years, results and evidence before describing an award or placement.
-- Add verified project source/demo URLs and evidence screenshots where available.
-- The résumé is available in `assets/DISHTI PATEL - CV.pdf`; public contact links are in the homepage contact panel.
-- Configure and verify the Formspree endpoint using the steps above before using the contact form.
-- Publish only reviewed Observatory articles with accurate dates and reading times.
-- Add the supplied Observatory image assets before replacing the clearly marked image placeholders.
+## Technology Stack
+
+- **Core:** HTML5, CSS3, JavaScript
+- **Motion:** GSAP 3.15 and GSAP Observer
+- **Delivery:** Static hosting; no framework or package build required
+- **Forms:** Formspree endpoint configured in `app.js`
+- **Assets:** Local imagery, SVG, PDFs and embedded HTML previews
+- **Version control:** Git and GitHub
+
+## Architecture
+
+```text
+index.html
+├── app.js                 # Routes, registries, project data and interactions
+├── styles.css             # Shared tokens, layout systems and responsive UI
+└── assets/
+    ├── images/            # Personal, role and project imagery
+    ├── previews/          # Project-specific visual captures
+    └── DISHTI PATEL - CV.pdf
+```
+
+### Core data surfaces
+
+- `projectRegistry` defines the Workshop catalog, project metadata and verified demo status.
+- `projectDocuments` holds case-study/reference-sheet content.
+- `fieldNotes` governs public competition and event records.
+- Hash routes provide static-host-friendly navigation:
+  - `#/`
+  - `#/workshop`
+  - `#/workshop/<project-slug>`
+  - `#/observatory`
+
+## Local Development
+
+No package installation is required.
+
+```bash
+# Clone the repository
+git clone https://github.com/Dishti-ec/Dishti-Patel.git
+cd Dishti-Patel
+
+# Serve locally
+npx serve .
+```
+
+Open `http://localhost:3000`, or use another static server. Opening `index.html` directly also works for most navigation, but local HTTP serving is recommended for consistent asset and module behavior.
+
+## Content Governance
+
+- Public Field Notes require a confirmed result and supporting evidence.
+- Project capabilities must be labelled as implemented, supplied, simulated or proposed.
+- Unverified achievements, missing project claims and target metrics stay out of public copy.
+- Form IDs are safe for static-client use; private API keys must never be committed.
+
+## Publishing Checklist
+
+- [ ] Replace local placeholder assets with approved personal and project media.
+- [ ] Confirm project contributors and source-backed capabilities.
+- [ ] Verify achievement organizers, years, roles and evidence.
+- [ ] Confirm the live GSAP and Observer versions loaded in `index.html`.
+- [ ] Verify the Formspree recipient and submit a test from HTTPS.
+- [ ] Test Archive, Workshop, Observatory and project routes at desktop and mobile sizes.
+- [ ] Run keyboard and reduced-motion checks.
+- [ ] Configure a repository social-preview image that matches this README banner.
+- [ ] Add a license if the repository's reuse terms should be published.
+
+## Connect
+
+- **Portfolio:** https://dishti-patel.vercel.app/
+- **GitHub:** https://github.com/Dishti-ec
+- **LinkedIn:** https://www.linkedin.com/in/dishti-patel
+- **Email:** mailto:dishti.271@gmail.com
+- **Résumé:** [`DISHTI PATEL - CV.pdf`](./assets/DISHTI%20PATEL%20-%20CV.pdf)
