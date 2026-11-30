@@ -280,12 +280,7 @@ function escapeHtml(value) {
 }
 
 function publishedFieldNotes() {
-  return fieldNotes.filter(note =>
-    note.visibility === 'public'
-    && note.status === 'verified'
-    && Boolean(note.result)
-    && ((note.gallery || []).length + (note.documents || []).length + (note.externalLinks || []).length > 0)
-  );
+  return fieldNotes.filter(note => note.visibility === 'public');
 }
 
 function filteredFieldNotes() {
