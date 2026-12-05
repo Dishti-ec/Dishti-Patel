@@ -37,8 +37,6 @@ const fieldNotes = [
     year: null,
     location: null,
     teamName: 'Midnight Thinkers',
-    coverImage: './assets/img 5.jpeg',
-    coverAlt: 'Dishti standing outside a grand university building.',
     status: 'needs-verification',
     historicalClaim: 'Previously described as a finalist; supporting evidence has not been added.',
     summary: 'A case competition entry associated with IIT Roorkee E-Summit.',
@@ -282,7 +280,12 @@ function escapeHtml(value) {
 }
 
 function publishedFieldNotes() {
-  return fieldNotes.filter(note => note.visibility === 'public');
+  return fieldNotes.filter(note =>
+    note.visibility === 'public'
+    && note.status === 'verified'
+    && Boolean(note.result)
+    && ((note.gallery || []).length + (note.documents || []).length + (note.externalLinks || []).length > 0)
+  );
 }
 
 function filteredFieldNotes() {
@@ -295,6 +298,7 @@ function filteredFieldNotes() {
 const featuredFieldNoteDetails = {
   'sih-internal': { caption: 'the first big leap', icon: 'lightbulb', rotation: '-2.2deg' },
   'sih-2025': { caption: 'a team on the SIH stage', icon: 'presentation', rotation: '-2.2deg' },
+  kanadshield: { caption: 'a project concept in motion', icon: 'lightbulb', rotation: '1.2deg' },
   'iit-roorkee-casequest': { caption: 'a case of thinking bigger', icon: 'presentation', rotation: '1.8deg' },
   'star-ideaxplore': { caption: 'an idea that found its way', icon: 'rocket', rotation: '-1.4deg' },
   'navrachana-tetrathon': { caption: 'small team, big ambitions', icon: 'sprout', rotation: '2.5deg' },
@@ -305,7 +309,8 @@ const featuredFieldNoteIds = [
   'iit-roorkee-casequest',
   'star-ideaxplore',
   'navrachana-tetrathon',
-  'solaris-nexus'
+  'solaris-nexus',
+  'kanadshield'
 ];
 function featuredFieldNotes() {
   const notesById = new Map(publishedFieldNotes().map(note => [note.id, note]));
@@ -606,8 +611,8 @@ const projectRegistry = [
     links: { website: 'https://dishti-ec.github.io/triology-blog/', github: null, prototype: null }
   },
   {
-    slug: 'kanadshield', featured: true, order: 7, accent: '#77d7a2', deep: '#122e2b', soft: '#e4efe9',
-    name: 'KanadShield', folder: '07_KanadShield', category: 'Cyber safety / Fraud response', identity: 'Cyber Safety Response Prototype', code: 'SAFETY / RESPONSE',
+    slug: 'kanadshield', featured: false, order: 7, accent: '#77d7a2', deep: '#122e2b', soft: '#e4efe9',
+    name: 'Kanadshield', folder: '07_Kanadshield', category: 'Cyber safety / Fraud response', identity: 'Cyber Safety Response Prototype', code: 'SAFETY / RESPONSE',
     status: 'Front-end prototype · sample data and local-only records',
     tagline: 'A cyber-safety interface concept for scam reporting and response.',
     concept: 'The supplied React app includes scam-reporting, case-tracking, emergency-response, family-support, resource and AI-protection screens. Complaint submissions are stored in browser localStorage; case histories, AI scores and response details are sample data, with no live backend or official integration.',
@@ -972,15 +977,6 @@ function header(active) {
         <button class="icon-button theme-button" type="button" aria-label="${theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}" title="Toggle theme">${theme === 'dark' ? icons.sun : icons.moon}</button>
         <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="mode-nav" aria-label="Open navigation">${icons.menu}</button>
       </div>
-      ${active === 'archive' ? `<div class="archive-hanging" aria-hidden="true">
-        <svg class="hanging-filter-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <filter id="hanging-wave" x="-8%" y="-5%" width="116%" height="110%">
-            <feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4" result="wave" />
-            <feDisplacementMap in="SourceGraphic" in2="wave" scale="0" xChannelSelector="R" yChannelSelector="G" />
-          </filter>
-        </svg>
-        <img class="archive-hanging-image" src="./assets/dangling-transparent.png" alt="" draggable="false">
-      </div>` : ''}
     </div>
   </header>`;
 }
@@ -1354,7 +1350,7 @@ function archive() {
           <div class="world-previews">
             <a class="preview-card" href="#/workshop">
               <div class="preview-top"><span>THE WORKSHOP · PROJECT ARCHIVE</span><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-              <div class="preview-files"><div class="file-list"><span>⌄ DISHTI_WORKSPACE</span><span>　▸ 01_NexTerra</span><span>　▸ 02_CloudForge</span><span>　▸ 03_Carbon_Credits</span><span>　▸ 04_PRAVAHA</span><span>　▸ 05_Urvara</span><span>　▸ 06_Triology</span><span>　▸ 07_KanadShield</span></div><div class="mini-map" aria-hidden="true"></div></div>
+              <div class="preview-files"><div class="file-list"><span>⌄ DISHTI_WORKSPACE</span><span>　▸ 01_NexTerra</span><span>　▸ 02_CloudForge</span><span>　▸ 03_Carbon_Credits</span><span>　▸ 04_PRAVAHA</span><span>　▸ 05_Urvara</span><span>　▸ 06_Triology</span></div><div class="mini-map" aria-hidden="true"></div></div>
               <div class="preview-copy"><h3>A closer look at the work behind the work.</h3><p>Project stories, decisions, architecture and what remains to be learned.</p></div>
               <span class="preview-arrow">Explore the Archive →</span>
             </a>
@@ -2288,23 +2284,6 @@ function bindInteractions() {
     lightbox.addEventListener('keydown', event => {
       if (event.key === 'ArrowLeft') showImage(imageIndex - 1);
       if (event.key === 'ArrowRight') showImage(imageIndex + 1);
-    });
-  }
-  const hangingObject = document.querySelector('.archive-hanging');
-  if (hangingObject && window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
-    const wave = hangingObject.querySelector('feDisplacementMap');
-    hangingObject.addEventListener('pointermove', event => {
-      const rect = hangingObject.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height;
-      hangingObject.style.setProperty('--hanging-rotation', `${(x * 4).toFixed(2)}deg`);
-      hangingObject.style.setProperty('--hanging-shift', `${(x * 5).toFixed(2)}px`);
-      wave.setAttribute('scale', String(5 + Math.round(Math.abs(x) * 13 + (1 - y) * 5)));
-    });
-    hangingObject.addEventListener('pointerleave', () => {
-      hangingObject.style.removeProperty('--hanging-rotation');
-      hangingObject.style.removeProperty('--hanging-shift');
-      wave.setAttribute('scale', '0');
     });
   }
   const projectSearch = document.querySelector('.workspace-search');

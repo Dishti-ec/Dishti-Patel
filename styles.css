@@ -239,14 +239,6 @@ h1, h2, h3, p { margin-top: 0; }
 .exploring-tags, .role-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .exploring-tags span { padding: 4px 8px; border-radius: 99px; color: #3c5b44; background: #e3eadf; font: .56rem var(--mono); }
 .currently-exploring > small { color: var(--muted); font-size: .62rem; }
-.archive-header-inner { position: relative; padding-right: 220px; }
-.archive-hanging { position: absolute; z-index: 21; top: calc(100% - 27px); right: 0; width: 220px; transform: translateX(var(--hanging-shift, 0px)) rotate(var(--hanging-rotation, 0deg)); transform-origin: 50% 7%; transition: transform .32s cubic-bezier(.2, .75, .25, 1); }
-.archive-hanging-image { display: block; width: 100%; height: auto; filter: url(#hanging-wave); user-select: none; }
-.hanging-filter-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-@media (max-width: 850px) and (min-width: 701px) {
-  .archive-header-inner { padding-right: 180px; }
-  .archive-hanging { width: 180px; }
-}
 .section { position: relative; }
 .section-heading::before { width: 9px; height: 9px; flex: 0 0 auto; content: ''; order: -1; margin-right: -8px; border-radius: 50%; background: var(--section-accent, var(--blue)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--section-accent, var(--blue)) 13%, transparent); }
 .section:nth-of-type(2) { --section-accent: var(--brass); }
@@ -1155,8 +1147,6 @@ a.field-resource:hover { border-color: var(--blue); }
   .workspace-selector { display: none; }
 }
 @media (max-width: 700px) {
-  .archive-header-inner { padding-right: 120px; }
-  .archive-hanging { top: calc(100% - 20px); right: 0; width: 128px; }
   .polaroid-card { width: clamp(150px, 44vw, 188px); }
   .exploration-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .exploration-item { padding: 16px 14px; }
@@ -1213,7 +1203,6 @@ a.field-resource:hover { border-color: var(--blue); }
   .project-desktop-footer { margin-top: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .archive-hanging { transition: none !important; }
   .polaroid-card { transition: none !important; }
   .project-folder, .project-folder-art svg, .project-toolbar-control, .path-card, .category-chip, .workspace-project-card { transition: none !important; }
   .project-folder--featured .project-folder-copy,

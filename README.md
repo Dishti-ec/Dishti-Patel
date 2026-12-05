@@ -84,6 +84,9 @@ The full Workshop registry also includes Urvara, Kanadshield and Cognivault. Pro
 index.html
 ├── app.js                 # Routes, registries, project data and interactions
 ├── styles.css             # Shared tokens, layout systems and responsive UI
+├── enhancements.js        # Additive layer: command palette, status chip, marquee, tilt, progress bar
+├── enhancements.css       # Enhancement styles; motion respects reduced-motion preference
+├── UPGRADE_PLAN.md        # Audit and roadmap
 └── assets/
     ├── images/            # Personal, role and project imagery
     ├── previews/          # Project-specific visual captures

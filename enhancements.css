@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Enhancement layer — loaded after styles.css. Purely additive.
+   Everything animated is gated behind prefers-reduced-motion: no-preference.
+   ========================================================================== */
+
+:root {
+  --glow: 194 154 85;          /* brass, as r g b for rgb(var(--glow) / a) */
+  --blue-rgb: 49 90 145;
+  --terra-rgb: 185 101 77;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+}
+:root[data-theme='dark'] { --glow: 208 174 120; --blue-rgb: 155 185 220; --terra-rgb: 221 148 126; }
+body.workshop-page, body.observatory-page { --glow: 155 185 220; }
+
+/* ---------- Scroll progress ---------- */
+.scroll-progress {
+  position: fixed; z-index: 80; top: 0; left: 0; width: 100%; height: 3px; pointer-events: none;
+  transform: scaleX(var(--p, 0)); transform-origin: 0 50%;
+  background: linear-gradient(90deg, #315a91, #c29a55 55%, #b9654d);
+}
+
+/* ---------- Header polish ---------- */
+.site-header { transition: box-shadow .3s ease, background-color .3s ease; }
+:root[data-scrolled] .site-header { box-shadow: 0 10px 30px rgb(20 28 40 / 8%); }
+.cmdk-trigger {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 11px;
+  border: 1px solid var(--rule); border-radius: 99px; color: var(--muted); background: transparent;
+  font: .62rem var(--mono); letter-spacing: .05em; cursor: pointer; transition: color .2s, border-color .2s, background .2s;
+}
+.cmdk-trigger:hover { color: var(--ink); border-color: var(--brass); background: color-mix(in srgb, var(--brass) 8%, transparent); }
+.cmdk-trigger kbd { padding: 2px 6px; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper-raised); color: var(--ink); font: inherit; }
+@media (max-width: 900px) { .cmdk-trigger { display: none; } }
+
+/* ---------- Film grain (depth, very subtle) ---------- */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: .045; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme='dark'] body::after, body.workshop-page::after, body.observatory-page::after { mix-blend-mode: screen; opacity: .05; }
+
+/* ---------- Cursor lamp ---------- */
+.cursor-glow {
+  position: fixed; z-index: 1; top: 0; left: 0; width: 560px; height: 560px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgb(var(--glow) / .15), rgb(var(--glow) / .05) 40%, transparent 68%);
+  transform: translate3d(calc(var(--cx, -999px) - 50%), calc(var(--cy, -999px) - 50%), 0);
+  opacity: 0; transition: opacity .5s ease; will-change: transform;
+}
+.cursor-glow.is-on { opacity: 1; }
+body.observatory-page .cursor-glow { opacity: 0 !important; } /* observatory has its own atmosphere */
+
+/* ---------- Hero: aurora, entrance, living name ---------- */
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+  content: ''; position: absolute; z-index: -1; inset: -12% -10% -4%; pointer-events: none; filter: blur(34px);
+  background:
+    radial-gradient(38% 46% at 18% 28%, rgb(var(--blue-rgb) / .14), transparent 70%),
+    radial-gradient(34% 44% at 82% 18%, rgb(var(--glow) / .22), transparent 70%),
+    radial-gradient(40% 50% at 62% 92%, rgb(var(--terra-rgb) / .12), transparent 70%);
+}
+.hero h1 { position: relative; width: fit-content; max-width: 100%; }
+.hero h1::after {
+  content: ''; position: absolute; left: 2px; right: 6%; bottom: -.06em; height: .09em; border-radius: 99px;
+  background: linear-gradient(90deg, var(--brass), color-mix(in srgb, var(--brass) 20%, transparent));
+  transform-origin: 0 50%;
+}
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .hero h1 {
+    background: linear-gradient(100deg, #203b61 0%, #203b61 42%, #b98a3e 50%, #203b61 58%, #203b61 100%);
+    background-size: 260% 100%; background-position: 100% 0;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  }
+  :root[data-theme='dark'] .hero h1 {
+    background-image: linear-gradient(100deg, #f2efe7 0%, #f2efe7 42%, #e8c98e 50%, #f2efe7 58%, #f2efe7 100%);
+  }
+}
+
+/* Live status chip */
+.status-chip {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 20px; padding: 7px 13px;
+  border: 1px solid color-mix(in srgb, var(--sage) 45%, var(--rule)); border-radius: 99px;
+  background: color-mix(in srgb, var(--paper-raised) 80%, transparent); backdrop-filter: blur(8px);
+  font: .62rem/1.4 var(--mono); letter-spacing: .05em; color: var(--ink);
+}
+.status-chip .pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--sage); }
+.status-chip .pulse::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--sage); opacity: 0; }
+.status-chip .sep { color: var(--muted); }
+.status-chip time { font-variant-numeric: tabular-nums; }
+
+/* Skills marquee */
+.skills-marquee {
+  position: relative; overflow: hidden; margin: 0 0 36px; padding: 15px 0;
+  border-block: 1px solid var(--rule);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.marquee-track { display: flex; width: max-content; }
+.marquee-track ul { display: flex; flex: none; align-items: center; margin: 0; padding: 0; list-style: none; }
+.marquee-track li { display: inline-flex; align-items: center; white-space: nowrap; font: .7rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.marquee-track li::after { content: '✳'; margin: 0 26px; color: var(--brass); font-size: .9rem; }
+.marquee-track li:hover { color: var(--ink); }
+
+/* Count-up number should not jitter */
+.academic-snapshot-gpa strong { font-variant-numeric: tabular-nums; }
+
+/* Tilt + magnetic helpers */
+.tilt { transform-style: preserve-3d; will-change: transform; }
+.tilt.is-tilting { transition: transform .08s linear, box-shadow .2s ease; }
+.magnetic { translate: var(--mx, 0) var(--my, 0); transition: translate .25s var(--ease-out), transform .2s ease, background .2s ease; }
+
+/* ---------- Command palette ---------- */
+.cmdk-overlay {
+  position: fixed; inset: 0; z-index: 120; display: none; align-items: flex-start; justify-content: center; padding: 14vh 16px 16px;
+  background: rgb(12 18 28 / 48%); backdrop-filter: blur(6px);
+}
+.cmdk-overlay.is-open { display: flex; }
+.cmdk {
+  width: min(600px, 100%); max-height: 70vh; display: flex; flex-direction: column; overflow: hidden;
+  border: 1px solid var(--rule); border-radius: 14px; background: var(--paper-raised); color: var(--ink);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 35%);
+}
+.cmdk-input-row { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--rule); }
+.cmdk-input-row span { color: var(--brass); font-size: 1.1rem; }
+.cmdk-input { flex: 1; border: 0; outline: 0; background: transparent; color: inherit; font: 1rem var(--sans); }
+.cmdk-input:focus-visible { outline: none; }
+.cmdk-input-row:focus-within { box-shadow: inset 0 -2px 0 var(--brass); }
+.cmdk-input::placeholder { color: var(--muted); }
+.cmdk-list { margin: 0; padding: 8px; overflow-y: auto; list-style: none; }
+.cmdk-group { padding: 10px 10px 4px; color: var(--muted); font: .56rem var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.cmdk-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: .9rem; }
+.cmdk-item small { color: var(--muted); font: .6rem var(--mono); letter-spacing: .05em; }
+.cmdk-item[aria-selected='true'] { background: color-mix(in srgb, var(--brass) 16%, transparent); }
+.cmdk-empty { padding: 26px; text-align: center; color: var(--muted); font-size: .85rem; }
+.cmdk-foot { display: flex; gap: 16px; padding: 9px 16px; border-top: 1px solid var(--rule); color: var(--muted); font: .56rem var(--mono); letter-spacing: .06em; }
+.cmdk-foot kbd { padding: 1px 5px; border: 1px solid var(--rule); border-radius: 3px; font: inherit; }
+
+/* ==========================================================================
+   Motion (opt-in)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes heroRise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  @keyframes appEnter { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes aurora { from { transform: translate3d(-2%, -1%, 0) scale(1); } to { transform: translate3d(3%, 2%, 0) scale(1.08); } }
+  @keyframes sheen { 0%, 55% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
+  @keyframes drawLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes pulseRing { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(1.9); opacity: 0; } }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @keyframes cmdkIn { from { opacity: 0; transform: translateY(-10px) scale(.98); } to { opacity: 1; transform: none; } }
+
+  #app.app-enter { animation: appEnter .45s ease backwards; }
+
+  .hero::before { animation: aurora 18s ease-in-out infinite alternate; }
+  .hero-copy > * { animation: heroRise .9s var(--ease-out) backwards; }
+  .hero-copy > :nth-child(1) { animation-delay: .05s; }
+  .hero-copy > :nth-child(2) { animation-delay: .12s; }
+  .hero-copy > :nth-child(3) { animation-delay: .2s; }
+  .hero-copy > :nth-child(4) { animation-delay: .28s; }
+  .hero-copy > :nth-child(5) { animation-delay: .36s; }
+  .hero-copy > :nth-child(6) { animation-delay: .44s; }
+  .hero-copy > :nth-child(7) { animation-delay: .52s; }
+  .polaroid-scrapbook { animation: heroRise 1.1s .25s var(--ease-out) backwards; }
+
+  .hero h1 { animation: heroRise .9s .12s var(--ease-out) backwards, sheen 9s 1.8s ease-in-out infinite; }
+  .hero h1::after { animation: drawLine 1.1s .9s var(--ease-out) backwards; }
+
+  .status-chip .pulse::after { animation: pulseRing 2.2s ease-out infinite; }
+  .marquee-track { animation: marquee 46s linear infinite; }
+  .skills-marquee:hover .marquee-track { animation-play-state: paused; }
+  .cmdk { animation: cmdkIn .22s var(--ease-out); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skills-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .marquee-track ul[aria-hidden='true'] { display: none; }
+  .cursor-glow, .scroll-progress { display: none; }
+}
+@media (hover: none), (pointer: coarse) { .cursor-glow { display: none; } }
+@media (max-width: 700px) {
+  .skills-marquee { margin-bottom: 26px; padding: 12px 0; }
+  .marquee-track li::after { margin: 0 18px; }
+  .status-chip { font-size: .56rem; }
+  .status-chip .sep { display: none; }
+}
+
+/* ---------- Fix: section-heading accent dot was a flex child, which pushed every heading to the centre ---------- */
+.section-heading { position: relative; }
+.section-heading::before { position: absolute; left: -20px; bottom: 15px; margin: 0; order: 0; }
+@media (max-width: 700px) { .section-heading::before { left: -14px; bottom: 13px; } }
