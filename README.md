@@ -1,147 +1,267 @@
-<div align="center">
+ <div align="center">
+
   <img src="./assets/README-BANNER.svg" alt="Dishti Patel — One Identity, Three Worlds" width="100%">
+
+  <br>
+
+  **Code · Words · Curiosity**
+
+  *A digital space at the intersection of engineering, creativity and exploration.*
+
+  <br>
+
+  [![Portfolio](https://img.shields.io/badge/PORTFOLIO-Explore-172B4D?style=for-the-badge)](https://dishti-patel.vercel.app/)
+  [![GitHub](https://img.shields.io/badge/GITHUB-Dishti--ec-24292F?style=for-the-badge&logo=github)](https://github.com/Dishti-ec)
+  [![LinkedIn](https://img.shields.io/badge/LINKEDIN-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/dishti-patel)
+
+  <br>
+
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=1A1A1A">
+  <img src="https://img.shields.io/badge/GSAP-88CE02?style=flat-square&logo=greensock&logoColor=1A1A1A">
+  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white">
+  <img src="https://img.shields.io/badge/Formspree-EF5A36?style=flat-square">
+
 </div>
 
-<p align="center">
-  <a href="https://dishti-patel.vercel.app/">Live portfolio</a> ·
-  <a href="https://github.com/Dishti-ec">GitHub</a> ·
-  <a href="https://www.linkedin.com/in/dishti-patel">LinkedIn</a> ·
-  <a href="mailto:dishti.271@gmail.com">Email</a> ·
-  <a href="./assets/DISHTI%20PATEL%20-%20CV.pdf">Résumé</a>
-</p>
+---
 
-<p align="center">
-  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white">
-  <img alt="CSS3" src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white">
-  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=1A1A1A">
-  <img alt="GSAP" src="https://img.shields.io/badge/GSAP-88CE02?style=flat-square&logo=greensock&logoColor=1A1A1A">
-  <img alt="Formspree" src="https://img.shields.io/badge/Formspree-EF5A36?style=flat-square">
-  <img alt="Git" src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white">
-</p>
+## 01 / About
 
-## Archive Index
+Welcome to my digital space.
 
-- [About](#about)
-- [Interface Preview](#interface-preview)
-- [The Three Worlds](#the-three-worlds)
-- [Selected Projects](#selected-projects)
-- [Technology Stack](#technology-stack)
-- [Architecture](#architecture)
-- [Local Development](#local-development)
-- [Content Governance](#content-governance)
-- [Publishing Checklist](#publishing-checklist)
-- [Connect](#connect)
+I'm **Dishti Patel**, a Computer Science and Engineering student exploring the worlds of software development, artificial intelligence, cloud computing and technology-driven problem solving.
 
-## About
+This portfolio is an evolving representation of my work, interests, experiences and ideas. Built around an editorial design philosophy, it brings together professional identity, engineering projects and personal exploration through three interconnected experiences.
 
-This repository contains Dishti Patel's personal portfolio: an editorial, dependency-light website that combines a professional archive, an engineering project workshop and a personal observatory.
+More than a conventional portfolio, it is a space to document what I build, what I learn and what I discover along the way.
 
-The implementation uses static HTML, CSS and vanilla JavaScript. GSAP 3.15 and its Observer plugin are loaded from jsDelivr only for Observatory motion and navigation. The rest of the interface does not require a framework or build step.
+**One identity. Three worlds. An ongoing journey.**
 
-## Interface Preview
+## 02 / Interface Preview
 
-Genuine captures from the local implementation:
+| 01 — Archive | 02 — Workshop | 03 — Observatory |
+|:---:|:---:|:---:|
+| <img src="./assets/preview-archive.png" alt="Archive preview" width="100%"> | <img src="./assets/preview-workshop.png" alt="Workshop preview" width="100%"> | <img src="./assets/preview-observatory.png" alt="Observatory preview" width="100%"> |
+| Identity & experiences | Projects & engineering | Thoughts & exploration |
 
-| 01 / Archive | 02 / Workshop | 03 / Observatory |
+## 03 / The Three Worlds
+
+### 01. Archive — The Professional Identity
+
+`#/`
+
+The Archive is the central space for my academic and professional identity. Designed as an editorial portfolio, it brings together my background, experiences, achievements and areas of exploration.
+
+**Inside the Archive:**
+- Personal introduction and professional overview.
+- Academic snapshot and educational background.
+- Technical interests and skills.
+- Leadership roles and responsibilities.
+- Selected projects and achievements.
+- Competition records and field notes.
+- Professional links and contact information.
+
+Its visual language combines editorial typography, an ivory-and-navy palette and carefully structured content to create a focused reading experience.
+
+### 02. Workshop — The Engineering Space
+
+`#/workshop`
+
+The Workshop is a curated directory of projects, experiments and ideas developed across different areas of technology.
+
+It is designed to make project discovery more interactive, providing dedicated spaces for individual projects rather than limiting them to static portfolio cards.
+
+**Features:**
+- Nine-project directory.
+- Domain-based project filtering.
+- Interactive search.
+- Grid and list viewing modes.
+- Individual project workspaces.
+- Case studies and reference sheets.
+- Project descriptions and technical context.
+- Links to available live demonstrations.
+
+The project collection spans cloud computing, sustainability, agriculture, software development, digital publishing and emerging technologies.
+
+### 03. Observatory — The Personal Archive
+
+`#/observatory`
+
+The Observatory is a full-screen environment for thoughts, observations, reflections and ideas.
+
+A departure from the professional structure of the Archive, it introduces a darker, atmospheric interface built around immersive reading and motion-driven navigation.
+
+**Features:**
+- Categorized thought archive.
+- Category-based filtering.
+- Full-screen reading experience.
+- Wheel-based navigation.
+- Touch navigation.
+- Keyboard navigation.
+- GSAP-powered transitions and interactions.
+
+It represents the more reflective and exploratory side of the portfolio — a place for collecting ideas beyond code and projects.
+
+## 04 / Selected Projects
+
+A collection of projects exploring technology, real-world problems and creative experimentation.
+
+| Project | Domain | Overview |
 |---|---|---|
-| <img src="./assets/preview-archive.png" alt="Portfolio Archive preview" width="390"> | <img src="./assets/preview-workshop.png" alt="Project Workshop preview" width="390"> | <img src="./assets/preview-observatory.png" alt="Observatory preview" width="390"> |
+| [NexTerra](https://next-erra.vercel.app/) | Urban Sustainability | Interactive urban heat planning demonstration using illustrative data. |
+| [CloudForge](https://cloud-forge-umber.vercel.app/) | Cloud Computing | Gamified cloud-learning prototype exploring cloud concepts and learning experiences. |
+| [Carbon Credits Ecosystem](https://carbon-credits-ecosystem.vercel.app/) | Climate Technology | Prototype exploring digital carbon credit ecosystems with seeded and simulated records. |
+| [PRAVAHA](https://pravaha-kc.vercel.app/) | E-waste Management | Conceptual platform exploring e-waste traceability and responsible disposal. |
+| [Triology](https://dishti-ec.github.io/triology-blog/) | Digital Publishing | Collaborative static publishing and scrapbook experience. |
+| [TETRA 038 / FasalRaksha](https://tetra038.vercel.app/) | AgriTech | Agricultural concept demonstration focused on computer vision. |
 
-## The Three Worlds
+**More from the Workshop**
 
-| World | Route | Purpose |
-|---|---|---|
-| **Archive** | `#/` | Professional profile, academic snapshot, roles, project desktop, field notes and contact |
-| **Workshop** | `#/workshop` | Nine-project directory with domain filters, search, grid/list layouts and case-study workspaces |
-| **Observatory** | `#/observatory` | Full-screen thought archive with category filters and wheel, touch and keyboard navigation |
+- **Urvara** — Agriculture and sustainability.
+- **KanadShield** — Technology-driven security concept.
+- **Cognivault** — Knowledge organization and learning.
 
-The Archive and Workshop share an editorial ivory-and-navy visual language, while the Observatory adds a darker, atmospheric reading experience. Archive theme preference is persisted in local storage.
+Projects include a combination of interactive demonstrations, prototypes and conceptual implementations. Their descriptions distinguish demonstrated functionality from proposed or simulated capabilities.
 
-## Selected Projects
+## 05 / Technology & Tools
 
-| Project | Domain | Status |
-|---|---|---|
-| [NexTerra](https://next-erra.vercel.app/) | Urban heat planning | Interactive browser demo with illustrative data |
-| [CloudForge](https://cloud-forge-umber.vercel.app/) | Cloud learning | Gamified prototype; live AWS and AI integrations are not supplied |
-| [Carbon Credits Ecosystem](https://carbon-credits-ecosystem.vercel.app/) | Climate finance | Prototype with seeded and simulated records |
-| [PRAVAHA](https://pravaha-kc.vercel.app/) | E-waste traceability | Public demo; network and integration claims remain unverified |
-| [Triology](https://dishti-ec.github.io/triology-blog/) | Collaborative publishing | Static shared scrapbook |
-| [TETRA 038 / FasalRaksha](https://tetra038.vercel.app/) | AgriTech / computer vision | Public concept demo; model and hardware implementation are not source-verified |
+The portfolio is built using a lightweight frontend architecture, prioritizing simplicity, performance and direct control over the interface.
 
-The full Workshop registry also includes Urvara, Kanadshield and Cognivault. Project pages distinguish implemented behavior, supplied prototypes and proposed concepts rather than presenting simulations or target metrics as verified outcomes.
+| Category | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, Vanilla JavaScript |
+| Animation | GSAP 3.15, GSAP Observer |
+| Forms | Formspree |
+| Design & Assets | SVG, PNG, CSS-based visual systems |
+| Development | Visual Studio Code |
+| Version Control | Git, GitHub |
+| Deployment | Vercel |
 
-## Technology Stack
+### Engineering Approach
 
-- **Core:** HTML5, CSS3, JavaScript
-- **Motion:** GSAP 3.15 and GSAP Observer
-- **Delivery:** Static hosting; no framework or package build required
-- **Forms:** Formspree endpoint configured in `app.js`
-- **Assets:** Local imagery, SVG, PDFs and embedded HTML previews
-- **Version control:** Git and GitHub
+- Dependency-light, framework-free architecture.
+- Static-hosting-compatible application.
+- Hash-based client-side routing.
+- Centralized project and content registries.
+- Responsive interface design.
+- Reusable styling and interaction patterns.
+- Separation of core application logic and enhancements.
+- Reduced-motion considerations.
 
-## Architecture
+GSAP and its Observer plugin are loaded through jsDelivr for Observatory interactions. The remaining application runs without a frontend framework or mandatory build process.
+
+## 06 / Application Architecture
+
+The application is organized around three primary experience environments, supported by shared styles, JavaScript functionality and local assets.
 
 ```text
-index.html
-├── app.js                 # Routes, registries, project data and interactions
-├── styles.css             # Shared tokens, layout systems and responsive UI
-├── enhancements.js        # Additive layer: command palette, status chip, marquee, tilt, progress bar
-├── enhancements.css       # Enhancement styles; motion respects reduced-motion preference
-├── UPGRADE_PLAN.md        # Audit and roadmap
+Dishti-Patel/
+│
+├── index.html
+│
+├── app.js
+│   ├── Application routing
+│   ├── Project registry
+│   ├── Project documents
+│   ├── Field notes
+│   └── Core interactions
+│
+├── styles.css
+│   ├── Design tokens
+│   ├── Layout systems
+│   ├── Components
+│   └── Responsive styles
+│
+├── enhancements.js
+│   ├── Command palette
+│   ├── Status indicator
+│   ├── Marquee
+│   ├── Tilt interactions
+│   └── Reading progress
+│
+├── enhancements.css
+│
+├── UPGRADE_PLAN.md
+│
 └── assets/
-    ├── images/            # Personal, role and project imagery
-    ├── previews/          # Project-specific visual captures
+    ├── README-BANNER.svg
+    ├── preview-archive.png
+    ├── preview-workshop.png
+    ├── preview-observatory.png
+    │
+    ├── images/
+    ├── previews/
     └── DISHTI PATEL - CV.pdf
 ```
 
-### Core data surfaces
+### Core Data Structures
 
-- `projectRegistry` defines the Workshop catalog, project metadata and verified demo status.
-- `projectDocuments` holds case-study/reference-sheet content.
-- `fieldNotes` governs public competition and event records.
-- Hash routes provide static-host-friendly navigation:
-  - `#/`
-  - `#/workshop`
-  - `#/workshop/<project-slug>`
-  - `#/observatory`
+| Structure | Purpose |
+|---|---|
+| `projectRegistry` | Project catalog, metadata and demonstration status |
+| `projectDocuments` | Project case studies and reference-sheet content |
+| `fieldNotes` | Competition, event and experience records |
+| Hash Router | Navigation between the three portfolio environments |
 
-## Local Development
+### Navigation Structure
 
-No package installation is required.
-
-```bash
-# Clone the repository
-git clone https://github.com/Dishti-ec/Dishti-Patel.git
-cd Dishti-Patel
-
-# Serve locally
-npx serve .
+```text
+#/
+│
+├── #/workshop
+│   └── #/workshop/<project-slug>
+│
+└── #/observatory
 ```
 
-Open `http://localhost:3000`, or use another static server. Opening `index.html` directly also works for most navigation, but local HTTP serving is recommended for consistent asset and module behavior.
+## 07 / Design Philosophy
 
-## Content Governance
+The portfolio is built around the idea that a digital identity can be more than a collection of information.
 
-- Public Field Notes require a confirmed result and supporting evidence.
-- Project capabilities must be labelled as implemented, supplied, simulated or proposed.
-- Unverified achievements, missing project claims and target metrics stay out of public copy.
-- Form IDs are safe for static-client use; private API keys must never be committed.
+Each environment has its own visual personality while remaining part of one coherent experience.
 
-## Publishing Checklist
+| World | Design Direction |
+|---|---|
+| Archive | Editorial, minimal, ivory and navy |
+| Workshop | Structured, functional and professional |
+| Observatory | Atmospheric, dark and immersive |
 
-- [ ] Replace local placeholder assets with approved personal and project media.
-- [ ] Confirm project contributors and source-backed capabilities.
-- [ ] Verify achievement organizers, years, roles and evidence.
-- [ ] Confirm the live GSAP and Observer versions loaded in `index.html`.
-- [ ] Verify the Formspree recipient and submit a test from HTTPS.
-- [ ] Test Archive, Workshop, Observatory and project routes at desktop and mobile sizes.
-- [ ] Run keyboard and reduced-motion checks.
-- [ ] Configure a repository social-preview image that matches this README banner.
-- [ ] Add a license if the repository's reuse terms should be published.
+Typography, spacing, transitions and navigation work together to create an experience that balances professional presentation with creative expression.
 
-## Connect
+## 08 / Connect & Explore
 
-- **Portfolio:** https://dishti-patel.vercel.app/
-- **GitHub:** https://github.com/Dishti-ec
-- **LinkedIn:** https://www.linkedin.com/in/dishti-patel
-- **Email:** mailto:dishti.271@gmail.com
-- **Résumé:** [`DISHTI PATEL - CV.pdf`](./assets/DISHTI%20PATEL%20-%20CV.pdf)
+<div align="center">
+
+  **Find me across the digital spaces.**
+
+  <br>
+
+  ### Portfolio & Professional Presence
+
+  [![Website](https://img.shields.io/badge/Personal_Portfolio-Visit_Website-172B4D?style=for-the-badge&logo=vercel&logoColor=white)](https://dishti-patel.vercel.app/)
+
+  [![GitHub](https://img.shields.io/badge/GitHub-Dishti--ec-24292F?style=for-the-badge&logo=github)](https://github.com/Dishti-ec)
+
+  [![LinkedIn](https://img.shields.io/badge/LinkedIn-Dishti_Patel-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/dishti-patel)
+
+  ### Explore My Work
+
+  [Portfolio Projects](https://dishti-patel.vercel.app/#/workshop) · [GitHub Repositories](https://github.com/Dishti-ec?tab=repositories) · [Live Portfolio](https://dishti-patel.vercel.app/)
+
+  ### Get in Touch
+
+  [![Email](https://img.shields.io/badge/Email-dishti.271%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:dishti.271@gmail.com)
+
+  [![Resume](https://img.shields.io/badge/Resume-View_CV-6C757D?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](./assets/DISHTI%20PATEL%20-%20CV.pdf)
+
+  <br>
+
+  ---
+
+  *Designed, developed and maintained by Dishti Patel.*
+
+  **Code · Words · Curiosity**
+
+</div>
