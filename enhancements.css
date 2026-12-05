@@ -51,7 +51,7 @@ body.observatory-page .cursor-glow { opacity: 0 !important; } /* observatory has
 /* ---------- Hero: aurora, entrance, living name ---------- */
 .hero { position: relative; isolation: isolate; }
 .hero::before {
-  content: ''; position: absolute; z-index: -1; inset: -12% -10% -4%; pointer-events: none; filter: blur(34px);
+  content: ''; position: absolute; z-index: -1; inset: -12% 0 -4%; pointer-events: none; filter: blur(34px);
   background:
     radial-gradient(38% 46% at 18% 28%, rgb(var(--blue-rgb) / .14), transparent 70%),
     radial-gradient(34% 44% at 82% 18%, rgb(var(--glow) / .22), transparent 70%),
