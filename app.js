@@ -823,123 +823,6 @@ function featuredProjects() {
   return projects.filter(project => project.featured).sort((a, b) => a.order - b.order);
 }
 
-const observatoryPosts = [
-  {
-    slug: 'midnight-fragments',
-    date: '2025-11-22',
-    category: 'Thoughts',
-    title: 'Midnight Fragments',
-    excerpt: 'Half sentences worth keeping.',
-    context: 'Some thoughts arrive without an introduction. A line in the margin, a question before sleep, a feeling that makes more sense once it has been written down.',
-    cta: 'A small note from the quieter hours',
-    motif: '✳'
-  },
-  {
-    slug: 'the-day-i-won',
-    date: '2026-04-20',
-    category: 'Reflections',
-    title: 'The Day I Won Without Expecting It',
-    excerpt: 'That Independence Day essay and everything it quietly changed.',
-    context: 'A reflection on writing an Independence Day essay, an unexpected win and the quiet confidence that can follow a moment you never planned to have.',
-    cta: 'A moment that stayed after the applause',
-    motif: '01'
-  },
-  {
-    slug: 'a-day-that-felt-bigger',
-    date: '2026-04-20',
-    category: 'Moments',
-    title: 'A Day That Felt Bigger Than Me',
-    excerpt: 'A photograph, a full day, and the feeling of being part of something larger.',
-    context: 'Some days are easiest to remember as a single frame. This moment deserves its own photograph and the story behind it.',
-    cta: 'The photograph for this story has not been added yet',
-    motif: '▧',
-    image: 'blog-biggerday.jpeg'
-  },
-  {
-    slug: 'uttarakhand-silence',
-    date: '2026-04-20',
-    category: 'Journeys',
-    title: 'Uttarakhand, and the Silence I Needed',
-    excerpt: 'Mountains, distance, and thoughts that finally made sense.',
-    context: 'A journey through mountain quiet, a little distance from the everyday, and thoughts that found room to settle.',
-    cta: 'A travel note, told at a gentler pace',
-    motif: '⌁',
-    image: 'blog-uttarakhand.jpeg'
-  },
-  {
-    slug: 'a-phase-called-iit-roorkee',
-    date: '2026-04-20',
-    category: 'Milestones',
-    title: 'A Phase Called IIT Roorkee',
-    excerpt: 'Not just an event, but a shift in how I saw things.',
-    context: 'Looking back on an IIT Roorkee experience as more than an event: a point in time that changed the way the next possibilities looked.',
-    cta: 'A milestone, remembered as a turning point',
-    motif: 'Ⅱ'
-  },
-  {
-    slug: 'walking-through-charusat',
-    date: '2026-04-20',
-    category: 'Journeys',
-    title: 'Walking Through CHARUSAT',
-    excerpt: 'A visit that made the future feel a little more real.',
-    context: 'A campus visit, the little details along the way, and a future that began to feel closer and more tangible.',
-    cta: 'A visit, kept as a field note',
-    motif: '⌁'
-  },
-  {
-    slug: 'first-time-i-stood-and-spoke',
-    date: '2026-04-20',
-    category: 'Thoughts',
-    title: 'The First Time I Stood and Spoke',
-    excerpt: 'My first presentation and the nerves I couldn’t hide.',
-    context: 'The first presentation, the nerves that showed up before the first sentence, and what it felt like to stand there anyway.',
-    cta: 'A first, with all its honest nerves',
-    motif: '↗'
-  },
-  {
-    slug: 'two-degrees-one-brain',
-    date: '2026-04-20',
-    category: 'Milestones',
-    title: 'Two Degrees, One Brain',
-    excerpt: 'Engineering and English, and the chaos of choosing both.',
-    context: 'Two different ways of looking at the world, the puzzle of choosing both, and the unexpected ways technical thinking and literature meet.',
-    cta: 'A milestone about choosing more than one path',
-    motif: 'Ⅱ'
-  },
-  {
-    slug: 'finished-a-book-in-one-sitting',
-    date: '2026-04-20',
-    category: 'Milestones',
-    title: 'The Night I Finished a Book in One Sitting',
-    excerpt: 'When a story refuses to let you sleep.',
-    context: 'The rare kind of night when one more page becomes the whole book, and sleep can wait until the last line.',
-    cta: 'A reading memory, cover to cover',
-    motif: '▤'
-  },
-  {
-    slug: 'books-id-recommend',
-    date: '2026-04-20',
-    category: 'Reflections',
-    title: 'Books I’d Recommend Without Thinking Twice',
-    excerpt: 'The ones that stayed longer than expected.',
-    context: 'A gathering of books that lingered after the last page, and the feeling or idea each one left behind.',
-    cta: 'The reading list image has not been added yet',
-    motif: '▤',
-    image: 'blog-books.jpg'
-  },
-  {
-    slug: 'songs-that-feel-like-breathing',
-    date: '2026-04-20',
-    category: 'Thoughts',
-    title: 'Songs That Feel Like Breathing',
-    excerpt: '“The kind of music you don’t just hear—you sit with.”',
-    context: 'A note for the songs that make a little room around a feeling: music less like background and more like a place to rest.',
-    cta: 'The listening image has not been added yet',
-    motif: '♫',
-    image: 'blog-song.jpg'
-  }
-];
-
 const icons = {
   moon: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.4 15.4A8.3 8.3 0 0 1 8.6 3.6 8.4 8.4 0 1 0 20.4 15.4Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   sun: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
@@ -949,7 +832,8 @@ const icons = {
 function getRoute() {
   const path = location.hash.replace(/^#\/?/, '').split('/');
   if (path[0] === 'workshop') return { mode: 'workshop', project: path[1] || 'home', file: path[2] || '' };
-  if (path[0] === 'observatory') return { mode: 'observatory' };
+  if (path[0] === 'observatory') return { mode: 'observatory', note: path[1] || '' };
+  if (path[0] === 'cosy-desk') return { mode: 'cosy-desk' };
   if (path[0] === 'field-notes' && path[1] === 'archive') return { mode: 'field-notes-archive' };
   if (path[0] === 'field-notes' && path[1]) return { mode: 'field-note', fieldNote: path[1] };
   if (path[0] === 'field-notes') return { mode: 'field-notes-archive' };
@@ -962,7 +846,6 @@ function navLink(mode, label, href, active) {
 }
 
 function header(active) {
-  const theme = localStorage.getItem('portfolio-theme') || 'light';
   return `<header class="site-header">
     <div class="header-inner${active === 'archive' ? ' archive-header-inner' : ''}">
       <a class="wordmark" href="#/" aria-label="Dishti Patel — Archive"><span class="mark" aria-hidden="true">✳</span><span class="wordmark-name">Dishti Patel</span></a>
@@ -974,7 +857,7 @@ function header(active) {
       <div class="header-actions">
         <a class="header-resume-button" href="./assets/DISHTI%20PATEL%20-%20CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open résumé PDF in a new tab">Resume <span aria-hidden="true">↗</span></a>
         <a class="text-link resume-shortcut" href="${active === 'archive' ? '#contact' : '#/contact'}">Contact</a>
-        <button class="icon-button theme-button" type="button" aria-label="${theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}" title="Toggle theme">${theme === 'dark' ? icons.sun : icons.moon}</button>
+        ${window.Theme ? window.Theme.buttonHTML() : '<button class="icon-button theme-button" type="button" aria-label="Theme">◐</button>'}
         <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="mode-nav" aria-label="Open navigation">${icons.menu}</button>
       </div>
     </div>
@@ -1444,6 +1327,7 @@ function workshopDirectory() {
       <h1>Things I've been building.</h1>
       <p>An evolving archive of ideas, experiments, engineered systems and things I couldn't resist building.</p>
       <span class="workspace-directory-count">09 PROJECTS <i>·</i> MULTIPLE DOMAINS <i>·</i> CONTINUOUSLY EVOLVING</span>
+      <div data-build-log></div>
     </div>
     <div class="workspace-directory-toolbar">
       <div class="workspace-view-filters" role="group" aria-label="Filter project collection">
@@ -1493,9 +1377,11 @@ function projectCover(project) {
     ['STATUS', project.status]
   ].filter(([, value]) => value);
   return `<section class="project-cover" style="--cover-accent:${theme.accent};--cover-deep:${theme.deep};--cover-soft:${theme.soft}">
+    <div data-blueprint-root></div>
     <div class="project-cover-identity">
       <span class="eyebrow">${escapeHtml(theme.identity)} / ${project.featured ? `FEATURED ${String(project.order).padStart(2, '0')}` : `ARCHIVE ${String(project.order - 6).padStart(2, '0')}`}</span>
       <span class="project-cover-status">${escapeHtml(project.status.toUpperCase())}</span>
+      <button type="button" data-blueprint-toggle aria-pressed="false">Blueprint view</button>
     </div>
     <div class="project-cover-heading">
       <div><h2>${escapeHtml(project.name)}</h2><p class="project-cover-tagline">${escapeHtml(project.tagline)}</p><p class="project-cover-concept">${escapeHtml(project.concept)}</p></div>
@@ -1603,255 +1489,16 @@ function workshop(route) {
     ${footer('workshop')}`;
 }
 
-const observatoryMotion = {
-  index: 0,
-  category: 'Everything',
-  observer: null,
-  timer: 0,
-  animating: false,
-  touchStartY: null,
-  onWheel: null,
-  onTouchStart: null,
-  onTouchEnd: null,
-  onPointerMove: null,
-  onKeyDown: null,
-  onVisibilityChange: null
-};
-
-function observablePosts() {
-  return observatoryMotion.category === 'Everything'
-    ? observatoryPosts
-    : observatoryPosts.filter(post => post.category === observatoryMotion.category);
-}
-
-function observatory() {
-  const categories = ['Everything', 'Moments', 'Milestones', 'Reflections', 'Journeys', 'Thoughts'];
-  const posts = observablePosts();
-  observatoryMotion.index = Math.min(observatoryMotion.index, posts.length - 1);
-  return `${header('observatory')}
-    <main id="main" class="observatory-main">
-      <div class="observatory-content">
-        <header class="observatory-heading">
-          <div>
-            <span class="eyebrow">DISHTI PATEL · THOUGHT ARCHIVE</span>
-            <h1 id="observatory-title">Thoughts, moments,<br class="desktop-break"> and quiet experiments.</h1>
-          </div>
-          <a class="observatory-archive-link" href="#/">← Portfolio</a>
-        </header>
-        <div class="observatory-toolbar">
-          <div class="observatory-filter-wrap">
-            <span class="eyebrow">IDEAS · EXPERIMENTS · REFLECTIONS</span>
-            <nav class="observatory-filters" aria-label="Filter thought archive">
-              ${categories.map(category => `<button class="category-chip" type="button" data-category="${category}" title="Show ${category === 'Everything' ? 'every story' : `only ${category.toLowerCase()}`}" aria-pressed="${observatoryMotion.category === category}">${category}</button>`).join('')}
-            </nav>
-          </div>
-          <span class="filter-hint">Choose a constellation to narrow the archive</span>
-        </div>
-        <section class="story-stage" aria-label="Thought archive stories">
-          <div class="story-deck" aria-live="polite" aria-atomic="true">
-            ${posts.map((post, index) => `<article class="story-slide story-${post.category.toLowerCase()} ${index === observatoryMotion.index ? 'is-active' : ''}" data-story-index="${index}" aria-hidden="${index !== observatoryMotion.index}" ${index === observatoryMotion.index ? '' : 'inert'}>
-              <div class="story-index"><span>FIELD NOTE</span><strong>${String(index + 1).padStart(2, '0')}</strong><span>OF ${String(posts.length).padStart(2, '0')}</span><i aria-hidden="true"></i></div>
-              <div class="story-card">
-                ${post.image
-                  ? `<div class="story-art story-art-${post.slug}" role="img" aria-label="${post.title} image to be supplied"><span class="art-glyph" aria-hidden="true">${post.motif}</span><span class="art-caption">IMAGE TO BE ADDED · ${post.image}</span></div>`
-                  : `<div class="story-art story-art-${post.slug}" aria-hidden="true"><span class="art-glyph">${post.motif}</span><span class="art-orbit"></span></div>`}
-                <div class="story-copy">
-                  <div class="story-meta"><span>${post.date}</span><span aria-hidden="true">·</span><span>${post.category}</span></div>
-                  <h2>${post.title}</h2>
-                  <p class="story-excerpt">${post.excerpt}</p>
-                  <p class="story-context">${post.context}</p>
-                  <div class="story-footer"><span class="story-note">${post.cta}</span><button type="button" class="story-next" data-story-next>${index === posts.length - 1 ? 'Return to the beginning' : 'Continue through the archive'} <span aria-hidden="true">→</span></button></div>
-                </div>
-              </div>
-            </article>`).join('')}
-          </div>
-          <div class="story-controls">
-            <button type="button" class="story-control story-previous" aria-label="Previous story"><span aria-hidden="true">↑</span></button>
-            <div class="story-progress" aria-hidden="true"><span class="story-progress-fill"></span></div>
-            <span class="story-count" aria-live="polite">${String(observatoryMotion.index + 1).padStart(2, '0')} <span>/</span> ${String(posts.length).padStart(2, '0')}</span>
-            <button type="button" class="story-control story-next-control" aria-label="Next story"><span aria-hidden="true">↓</span></button>
-          </div>
-          <p class="story-instruction"><span aria-hidden="true">↕</span> Scroll or swipe to wander <span aria-hidden="true">·</span> Stories move gently when you pause</p>
-        </section>
-      </div>
-    </main>`;
-}
-
-function clearObservatoryInteractions() {
-  if (observatoryMotion.observer) {
-    observatoryMotion.observer.kill();
-    observatoryMotion.observer = null;
-  }
-  if (observatoryMotion.timer) {
-    window.clearTimeout(observatoryMotion.timer);
-    observatoryMotion.timer = 0;
-  }
-  if (observatoryMotion.onWheel) window.removeEventListener('wheel', observatoryMotion.onWheel);
-  if (observatoryMotion.onTouchStart) window.removeEventListener('touchstart', observatoryMotion.onTouchStart);
-  if (observatoryMotion.onTouchEnd) window.removeEventListener('touchend', observatoryMotion.onTouchEnd);
-  if (observatoryMotion.onPointerMove) window.removeEventListener('pointermove', observatoryMotion.onPointerMove);
-  if (observatoryMotion.onKeyDown) document.removeEventListener('keydown', observatoryMotion.onKeyDown);
-  if (observatoryMotion.onVisibilityChange) document.removeEventListener('visibilitychange', observatoryMotion.onVisibilityChange);
-  observatoryMotion.onWheel = null;
-  observatoryMotion.onTouchStart = null;
-  observatoryMotion.onTouchEnd = null;
-  observatoryMotion.onPointerMove = null;
-  observatoryMotion.onKeyDown = null;
-  observatoryMotion.onVisibilityChange = null;
-  observatoryMotion.touchStartY = null;
-  observatoryMotion.animating = false;
-}
-
-function setupObservatoryInteractions() {
-  if (!document.body.classList.contains('observatory-page')) return;
-  const slides = [...document.querySelectorAll('.story-slide')];
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const activeSlide = slides[observatoryMotion.index];
-  const gsap = window.gsap;
-  const progress = document.querySelector('.story-progress-fill');
-
-  if (gsap && typeof gsap.set === 'function') {
-    gsap.set(slides.filter(slide => slide !== activeSlide), { autoAlpha: 0, y: 42 });
-    gsap.set(activeSlide, { autoAlpha: 1, y: 0 });
-  }
-
-  const updateControls = () => {
-    const count = observablePosts().length;
-    const countText = `${String(observatoryMotion.index + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
-    document.querySelector('.story-count').innerHTML = `${countText.split(' / ')[0]} <span>/</span> ${countText.split(' / ')[1]}`;
-    if (gsap) gsap.to(progress, { scaleX: (observatoryMotion.index + 1) / count, duration: reducedMotion ? 0 : 0.5, transformOrigin: 'left center', ease: 'power2.out' });
-    else progress.style.transform = `scaleX(${(observatoryMotion.index + 1) / count})`;
-  };
-
-  const scheduleNext = () => {
-    if (observatoryMotion.timer) window.clearTimeout(observatoryMotion.timer);
-    observatoryMotion.timer = 0;
-    if (reducedMotion || document.hidden) return;
-    observatoryMotion.timer = window.setTimeout(() => showStory(1), 6800);
-  };
-
-  function showStory(direction) {
-    if (observatoryMotion.animating || slides.length < 2) return;
-    const previousIndex = observatoryMotion.index;
-    observatoryMotion.index = (previousIndex + direction + slides.length) % slides.length;
-    const current = slides[previousIndex];
-    const next = slides[observatoryMotion.index];
-    observatoryMotion.animating = true;
-    current.setAttribute('aria-hidden', 'true');
-    current.inert = true;
-    next.setAttribute('aria-hidden', 'false');
-    next.inert = false;
-    updateControls();
-
-    if (gsap && typeof gsap.to === 'function') {
-      current.classList.remove('is-active');
-      next.classList.add('is-active');
-      gsap.set(next, { autoAlpha: 1 });
-      const entrance = { y: direction > 0 ? 46 : -46, autoAlpha: 0 };
-      if (next.classList.contains('story-moments')) entrance.x = direction > 0 ? 12 : -12;
-      if (next.classList.contains('story-reflections')) entrance.rotation = direction > 0 ? 0.7 : -0.7;
-      gsap.fromTo(next, entrance, {
-        y: 0,
-        x: 0,
-        rotation: 0,
-        autoAlpha: 1,
-        duration: reducedMotion ? 0 : 0.85,
-        ease: 'power3.out'
-      });
-      gsap.to(current, {
-        y: direction > 0 ? -34 : 34,
-        autoAlpha: 0,
-        duration: reducedMotion ? 0 : 0.55,
-        ease: 'power2.inOut',
-        onComplete: () => {
-          observatoryMotion.animating = false;
-          scheduleNext();
-        }
-      });
-    } else {
-      current.classList.add(direction > 0 ? 'is-departing-up' : 'is-departing-down');
-      current.classList.remove('is-active');
-      next.classList.add('is-active');
-      window.setTimeout(() => {
-        current.classList.remove('is-departing-up', 'is-departing-down');
-        observatoryMotion.animating = false;
-        scheduleNext();
-      }, reducedMotion ? 0 : 850);
-    }
-  }
-
-  document.querySelectorAll('[data-category]').forEach(button => {
-    button.addEventListener('click', () => {
-      observatoryMotion.category = button.dataset.category;
-      observatoryMotion.index = 0;
-      render();
-    });
-  });
-  document.querySelector('.story-previous').addEventListener('click', () => showStory(-1));
-  document.querySelector('.story-next-control').addEventListener('click', () => showStory(1));
-  document.querySelectorAll('[data-story-next]').forEach(button => {
-    button.addEventListener('click', () => showStory(1));
-  });
-
-  if (window.Observer && gsap && typeof gsap.registerPlugin === 'function') {
-    gsap.registerPlugin(window.Observer);
-    observatoryMotion.observer = window.Observer.create({
-      target: window,
-      type: 'wheel,touch',
-      tolerance: 24,
-      preventDefault: true,
-      onUp: () => showStory(-1),
-      onDown: () => showStory(1)
-    });
-  } else {
-    console.warn('GSAP Observer is unavailable; using native wheel and touch gestures for the Observatory.');
-    observatoryMotion.onWheel = event => {
-      if (Math.abs(event.deltaY) < 24) return;
-      event.preventDefault();
-      showStory(event.deltaY > 0 ? 1 : -1);
-    };
-    observatoryMotion.onTouchStart = event => {
-      observatoryMotion.touchStartY = event.changedTouches[0]?.clientY ?? null;
-    };
-    observatoryMotion.onTouchEnd = event => {
-      if (observatoryMotion.touchStartY === null) return;
-      const delta = observatoryMotion.touchStartY - (event.changedTouches[0]?.clientY ?? observatoryMotion.touchStartY);
-      if (Math.abs(delta) > 38) showStory(delta > 0 ? 1 : -1);
-      observatoryMotion.touchStartY = null;
-    };
-    window.addEventListener('wheel', observatoryMotion.onWheel, { passive: false });
-    window.addEventListener('touchstart', observatoryMotion.onTouchStart, { passive: true });
-    window.addEventListener('touchend', observatoryMotion.onTouchEnd, { passive: true });
-  }
-
-  observatoryMotion.onPointerMove = scheduleNext;
-  window.addEventListener('pointermove', observatoryMotion.onPointerMove, { passive: true });
-  observatoryMotion.onKeyDown = event => {
-    if (!document.body.classList.contains('observatory-page') || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key === 'ArrowDown' || event.key === 'PageDown') {
-      event.preventDefault();
-      showStory(1);
-    } else if (event.key === 'ArrowUp' || event.key === 'PageUp') {
-      event.preventDefault();
-      showStory(-1);
-    }
-  };
-  observatoryMotion.onVisibilityChange = scheduleNext;
-  document.addEventListener('keydown', observatoryMotion.onKeyDown);
-  document.addEventListener('visibilitychange', observatoryMotion.onVisibilityChange);
-  updateControls();
-  scheduleNext();
-}
-
 function applyTheme() {
   const route = getRoute();
-  const theme = localStorage.getItem('portfolio-theme') || 'light';
   const project = projects.find(item => item.slug === route.project);
   const fieldNote = publishedFieldNotes().find(item => item.id === route.fieldNote);
-  document.documentElement.dataset.theme = theme;
-  document.body.className = `${route.mode === 'field-notes-archive' ? 'archive' : route.mode}-page`;
-  document.querySelector('meta[name="theme-color"]').content = route.mode === 'observatory' ? '#0c1422' : route.mode === 'workshop' ? '#171a21' : theme === 'dark' ? '#151b24' : '#f5f2ea';
-  const title = route.mode === 'archive' ? 'Dishti Patel — The Archive' : route.mode === 'field-notes-archive' ? 'Field Notes — Dishti Patel' : route.mode === 'field-note' ? `Field Note: ${fieldNote?.title || 'Not found'} — Dishti Patel` : route.mode === 'workshop' ? `Dishti Patel — ${project?.name || 'The Workshop'}` : 'Dishti Patel — The Observatory';
+  if (window.Theme) window.Theme.apply();
+  document.body.className = `${route.mode === 'cosy-desk' ? 'archive' : route.mode === 'field-notes-archive' ? 'archive' : route.mode}-page`;
+  const obsPost = window.OBSERVATORY?.bySlug(route.note);
+  const title = route.mode === 'observatory' && route.note
+    ? `${obsPost?.title || 'Star not found'} — Observatory — Dishti Patel`
+    : route.mode === 'archive' ? 'Dishti Patel — The Archive' : route.mode === 'cosy-desk' ? 'The Cosy Desk — Dishti Patel' : route.mode === 'field-notes-archive' ? 'Field Notes — Dishti Patel' : route.mode === 'field-note' ? `Field Note: ${fieldNote?.title || 'Not found'} — Dishti Patel` : route.mode === 'workshop' ? `Dishti Patel — ${project?.name || 'The Workshop'}` : 'Dishti Patel — The Observatory';
   const description = route.mode === 'archive'
     ? 'Dishti Patel — Computer Science student, builder and curious mind. Explore the Archive, Workshop and Observatory.'
     : route.mode === 'field-notes-archive'
@@ -1860,7 +1507,9 @@ function applyTheme() {
       ? `${fieldNote?.eventName || 'Field note'} — competition notes, evidence and reflections.`
       : route.mode === 'workshop'
       ? `${project?.name || 'The Workshop'} — project outline, design questions and implementation details to verify.`
-      : 'The Observatory — a personal reading room for reviewed reflections on technology, literature and learning.';
+      : route.mode === 'observatory' && obsPost
+        ? obsPost.excerpt
+        : 'The Observatory — a personal reading room for reviewed reflections on technology, literature and learning.';
   document.title = title;
   document.querySelector('meta[name="description"]').content = description;
   document.querySelector('meta[property="og:title"]').content = title;
@@ -1868,17 +1517,24 @@ function applyTheme() {
 }
 
 function render() {
-  clearObservatoryInteractions();
+  window.Observatory?.teardown();
   clearPolaroidShuffle();
   clearExplorationAnimation();
   clearProjectDesktopAnimation();
   clearProjectCarouselAutoplay();
   clearFieldNotesAnimation();
   const route = getRoute();
-  document.getElementById('app').innerHTML = route.mode === 'workshop' ? workshop(route) : route.mode === 'observatory' ? observatory() : route.mode === 'field-note' ? fieldNoteDetail(route) : route.mode === 'field-notes-archive' ? fieldNotesArchive() : archive();
+  document.getElementById('app').innerHTML = route.mode === 'workshop'
+    ? workshop(route)
+    : route.mode === 'observatory'
+      ? window.Observatory.render(route)
+      : route.mode === 'cosy-desk'
+        ? window.CosyDesk.render()
+        : route.mode === 'field-note' ? fieldNoteDetail(route) : route.mode === 'field-notes-archive' ? fieldNotesArchive() : archive();
   applyTheme();
   bindInteractions();
-  setupObservatoryInteractions();
+  window.Observatory?.setup(route);
+  window.CosyDesk?.setup?.();
   setupPolaroidShuffle();
   setupExplorationAnimation();
   setupProjectDesktopAnimation();
@@ -1896,6 +1552,7 @@ function render() {
       card?.focus({ preventScroll: true });
     });
   } else if (location.hash.startsWith('#/')) window.scrollTo(0, 0);
+  document.dispatchEvent(new CustomEvent('portfolio:rendered', { detail: { route } }));
 }
 
 function clearExplorationAnimation() {
@@ -2077,11 +1734,13 @@ function setupPolaroidShuffle() {
   const scheduleShuffle = () => {
     if (polaroidShuffleTimer) window.clearTimeout(polaroidShuffleTimer);
     polaroidShuffleTimer = 0;
+    if (stack.dataset.userActive === 'true') return;
     if (!isVisible || document.hidden || polaroidTransitionTimer) return;
     polaroidShuffleTimer = window.setTimeout(shuffle, 3900);
   };
 
   const shuffle = () => {
+    if (stack.dataset.userActive === 'true') return;
     if (!isVisible || document.hidden) return;
     const cards = [...stack.querySelectorAll('.polaroid-card')];
     const outgoing = cards.find(card => card.dataset.position === '0');
@@ -2125,14 +1784,6 @@ function setupPolaroidShuffle() {
 }
 
 function bindInteractions() {
-  const themeButton = document.querySelector('.theme-button');
-  themeButton?.addEventListener('click', () => {
-    const next = (localStorage.getItem('portfolio-theme') || 'light') === 'light' ? 'dark' : 'light';
-    localStorage.setItem('portfolio-theme', next);
-    applyTheme();
-    themeButton.innerHTML = next === 'dark' ? icons.sun : icons.moon;
-    themeButton.setAttribute('aria-label', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-  });
   const menuButton = document.querySelector('.menu-button');
   menuButton?.addEventListener('click', () => {
     const nav = document.getElementById('mode-nav');
@@ -2388,8 +2039,20 @@ function bindInteractions() {
   });
 }
 
+function openWorkshopProject(route) {
+  const project = projects.find(item => item.slug === route.project);
+  if (!project) return false;
+
+  if (!workshopSession.openProjects.includes(project.slug)) workshopSession.openProjects.push(project.slug);
+  const modules = projectModules(project);
+  const requestedFile = modules.find(module => module.slug === route.file)?.slug;
+  workshopSession.activeFiles[project.slug] = requestedFile || workshopSession.activeFiles[project.slug] || 'overview';
+  workshopSession.activeProject = project.slug;
+  return true;
+}
+
 const initialRoute = getRoute();
-if (initialRoute.mode === 'workshop' && initialRoute.project !== 'home') {
+if (initialRoute.mode === 'workshop' && initialRoute.project !== 'home' && !openWorkshopProject(initialRoute)) {
   history.replaceState(null, '', `${location.pathname}${location.search}#/workshop/home`);
 }
 
@@ -2400,16 +2063,10 @@ window.addEventListener('hashchange', () => {
     const nextRoute = getRoute();
     if (lastRoute.mode === 'workshop' && nextRoute.mode !== 'workshop') resetWorkshopSession();
     if (nextRoute.mode === 'workshop' && nextRoute.project !== 'home') {
-      const project = projects.find(item => item.slug === nextRoute.project);
-      if (!project) {
+      if (!openWorkshopProject(nextRoute)) {
         location.hash = '#/workshop/home';
         return;
       }
-      if (!workshopSession.openProjects.includes(project.slug)) workshopSession.openProjects.push(project.slug);
-      const modules = projectModules(project);
-      const requestedFile = modules.find(module => module.slug === nextRoute.file)?.slug;
-      workshopSession.activeFiles[project.slug] = requestedFile || workshopSession.activeFiles[project.slug] || 'overview';
-      workshopSession.activeProject = project.slug;
     } else if (nextRoute.mode === 'workshop') {
       workshopSession.activeProject = null;
     }
@@ -2423,7 +2080,8 @@ window.addEventListener('hashchange', () => {
 window.addEventListener('pageshow', event => {
   if (!event.persisted) return;
   resetWorkshopSession();
-  if (getRoute().mode === 'workshop' && getRoute().project !== 'home') {
+  const route = getRoute();
+  if (route.mode === 'workshop' && route.project !== 'home' && !openWorkshopProject(route)) {
     history.replaceState(null, '', `${location.pathname}${location.search}#/workshop/home`);
   }
   lastRoute = getRoute();

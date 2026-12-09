@@ -216,6 +216,14 @@ Dishti-Patel/
 └── #/observatory
 ```
 
+## Maintainer notes
+
+- Edit the Archive's "Now" note in `data/now.json`.
+- Add full Observatory posts in `data/observatory.js` and optional generated content under `content/observatory/`.
+- Add verified project architecture entries to `data/blueprints.js`.
+- `data/activity.json` is updated daily by `.github/workflows/activity.yml`.
+- Run the static site locally with `npx serve . -l 4173`.
+
 ## 07 / Design Philosophy
 
 The portfolio is built around the idea that a digital identity can be more than a collection of information.

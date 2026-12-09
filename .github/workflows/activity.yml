@@ -1,0 +1,30 @@
+name: Update activity
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  activity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch contribution calendar
+        env:
+          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p data
+          gh api graphql -f login=Dishti-ec -f query='
+            query($login:String!){ user(login:$login){ contributionsCollection{ contributionCalendar{
+              totalContributions weeks{ firstDay contributionDays{ contributionCount } } } } } }' |
+          jq '{generated: (now|todate), user: "Dishti-ec",
+               total: .data.user.contributionsCollection.contributionCalendar.totalContributions,
+               weeks: ([.data.user.contributionsCollection.contributionCalendar.weeks[]
+                        | {w: .firstDay, c: ([.contributionDays[].contributionCount] | add)}] | .[-26:])}' > data/activity.json
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/activity.json
+          git diff --cached --quiet || (git commit -m "chore: update activity" && git push)

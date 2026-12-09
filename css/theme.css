@@ -1,0 +1,18 @@
+:root { --hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive; }
+@font-face { font-family: 'Caveat'; src: url('../assets/fonts/caveat-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Caveat'; src: url('../assets/fonts/caveat-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+:root[data-theme='dusk'] {
+  color-scheme: dark;
+  --paper:#2a2438; --paper-raised:#352e47; --ink:#f4eee6; --blue:#a9b8e6; --sage:#b3bfa6;
+  --brass:#e0b57a; --terracotta:#e59a86; --butter:#ecd89a; --rule:#4a4260;
+  --muted:#c9c1d4; --grid:rgb(200 180 235 / 7%);
+}
+:root[data-theme='dusk'] body.archive-page {
+  background-image:linear-gradient(180deg,rgb(229 154 134/.16),transparent 40%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:100% 100%,26px 26px,26px 26px;
+  background-attachment:fixed,scroll,scroll;
+}
+html.theme-fading, html.theme-fading * { transition:background-color .6s ease,color .6s ease,border-color .6s ease,fill .6s ease,stroke .6s ease!important; }
+.sr-only { position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important; }
+.dp-toast { position:fixed;z-index:130;bottom:24px;left:50%;transform:translate(-50%,16px);padding:10px 16px;border:1px solid var(--rule);border-radius:999px;background:var(--ink);color:var(--paper);font:.72rem var(--mono);opacity:0;transition:opacity .25s ease,transform .25s ease;pointer-events:none; }
+.dp-toast.is-in { opacity:1;transform:translate(-50%,0); }

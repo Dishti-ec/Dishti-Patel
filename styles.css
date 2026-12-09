@@ -205,7 +205,7 @@ h1, h2, h3, p { margin-top: 0; }
   color: #3d382f;
   background: #fffdf7;
   box-shadow: 0 12px 27px rgb(48 42 31 / 17%), 0 2px 5px rgb(48 42 31 / 12%);
-  transform: translate(calc(-50% + var(--stack-x) + var(--shuffle-x, 0px)), calc(-50% + var(--stack-y))) rotate(calc(var(--stack-rotation) + var(--shuffle-rotation, 0deg)));
+  transform: translate(calc(-50% + var(--stack-x) + var(--shuffle-x, 0px) + var(--drag-x, 0px)), calc(-50% + var(--stack-y) + var(--drag-y, 0px))) rotate(calc(var(--stack-rotation) + var(--shuffle-rotation, 0deg) + var(--drag-rot, 0deg)));
   transform-origin: 50% 52%;
   transition: transform 760ms cubic-bezier(.2, .75, .25, 1), opacity 520ms ease;
   will-change: transform;
